@@ -68,4 +68,11 @@ async function remove(req, res) {
       });
     }
 
-   
+    await genre.destroy();
+    return res.status(200).json({ message: "Genre berhasil dihapus." });
+  } catch (error) {
+    return res.status(500).json({ message: error.message });
+  }
+}
+
+module.exports = { getAll, create, update, remove };
