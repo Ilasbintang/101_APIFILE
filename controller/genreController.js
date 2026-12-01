@@ -20,7 +20,11 @@ async function create(req, res) {
       });
     }
 
-  
+    const existingGenre = await Genre.findOne({ where: { nama } });
+    if (existingGenre) {
+      return res.status(409).json({ message: "Genre sudah ada." });
+    }
+
    
 
 
