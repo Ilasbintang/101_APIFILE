@@ -35,7 +35,14 @@ async function create(req, res) {
   }
 }
 
-
+async function update(req, res) {
+  try {
+    const { id } = req.params;
+    const { nama, deskripsi } = req.body;
+    const genre = await Genre.findByPk(id);
+    if (!genre) {
+      return res.status(404).json({ message: "Genre tidak ditemukan." });
+    }
 
   
 
