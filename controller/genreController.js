@@ -54,6 +54,13 @@ async function update(req, res) {
   }
 }
 
+async function remove(req, res) {
+  try {
+    const { id } = req.params;
+    const genre = await Genre.findByPk(id, { include: [{ model: Komik, as: "komik" }] });
+    if (!genre) {
+      return res.status(404).json({ message: "Genre tidak ditemukan." });
+    }
 
   
 
