@@ -62,6 +62,10 @@ async function remove(req, res) {
       return res.status(404).json({ message: "Genre tidak ditemukan." });
     }
 
-  
+    if (genre.komik && genre.komik.length > 0) {
+      return res.status(400).json({
+        message: "Genre tidak dapat dihapus karena masih digunakan oleh komik."
+      });
+    }
 
    
